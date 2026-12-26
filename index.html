@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لمسة الصحراء للاحتفالات | تبوك</title>
-  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314110e'/%3E%3Cpath d='M12 44h40l-4-22-12 9-4-13-4 13-12-9-4 22z' fill='%23f6df96'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -98,10 +98,11 @@
     .brand-logo {
       width: 40px;
       height: 40px;
-      object-fit: contain;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.92);
-      padding: 3px;
       border: 1px solid rgba(212, 175, 55, 0.55);
     }
 
@@ -576,7 +577,12 @@
 
   <header>
     <a href="#" class="brand">
-      <img src="./logo.png" alt="شعار لمسة الصحراء" class="brand-logo">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="28" height="28">
+          <path d="M10 45h44l-4-23-13 10-5-15-5 15-13-10-4 23zm2 5h40v4H12v-4z" fill="#6e1423"/>
+          <path d="M14 43h36l-3-18-11 9-4-13-4 13-11-9-3 18z" fill="#d4af37"/>
+        </svg>
+      </span>
       لمسة الصحراء
     </a>
     <ul class="nav-links">
