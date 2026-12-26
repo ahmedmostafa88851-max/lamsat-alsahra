@@ -1,1 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لمسة الصحراء للاحتفالات | تبوك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a0908;
+      --bg-card: rgba(24, 21, 18, 0.78);
+      --gold: #d4af37;
+      --gold-light: #f3d98b;
+      --burgundy: #6e1423;
+      --text-main: #f8f5f0;
+      --text-muted: #b8b0a4;
+      --border-gold: rgba(212, 175, 55, 0.28);
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(110, 20, 35, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.08), transparent 40%);
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 9, 8, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 1.3rem;
+    }
+
+    .brand i {
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .cart-btn {
+      background: linear-gradient(135deg, var(--gold), #a67c00);
+      color: #000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+      transition: transform 0.25s;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .badge {
+      background: #000;
+      color: var(--gold-light);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    /* Hero 3D Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 5% 60px;
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,9,8,0.62), rgba(10,9,8,0.92)),
+                  url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      z-index: -1;
+      transform: scale(1.05);
+    }
+
+    .hero-content {
+      max-width: 900px;
+      text-align: center;
+      background: rgba(15, 13, 11, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 45px 30px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      transform: translateZ(30px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fff, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transform: translateZ(45px);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      line-height: 1.8;
+      transform: translateZ(25px);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      transform: translateZ(40px);
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #9f7500);
+      color: #000;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.15);
+      transform: translateY(-3px);
+    }
+
+    /* Section */
+    section {
+      padding: 75px 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 8px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold), #a67c00);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    /* 3D Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
+      perspective: 1200px;
+    }
+
+    .card-3d {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-3d:hover {
+      box-shadow: 0 25px 60px rgba(212, 175, 55, 0.22);
+    }
+
+    .card-img {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      transform: translateZ(20px);
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card-3d:hover .card-img img {
+      transform: scale(1.08);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(110, 20, 35, 0.9);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transform: translateZ(30px);
+    }
+
+    .card-body h3 {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* Info Box */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 26px;
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.25s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .info-card i {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .info-card h4 {
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .info-card p, .info-card a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    /* Cart Drawer */
+    .cart-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      justify-content: flex-start;
+    }
+
+    .cart-modal.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 400px;
+      background: #141210;
+      border-left: 1px solid var(--border-gold);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-item button {
+      background: rgba(220, 53, 69, 0.2);
+      color: #ff6b6b;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border-gold);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-footer input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: #0a0908;
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 5%;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-content { padding: 30px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <i class="fa-solid fa-crown"></i>
+      لمسة الصحراء
+    </a>
+    <ul class="nav-links">
+      <li><a href="#catalog">التجهيزات</a></li>
+      <li><a href="#contact">الموقع والتواصل</a></li>
+    </ul>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fa-solid fa-clipboard-list"></i>
+      طلب تسعيرة
+      <span class="badge" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content tilt-element">
+      <div class="hero-tag">تبوك • تأجير مستلزمات الحفلات والمناسبات</div>
+      <h1>لمسة الصحراء للاحتفالات</h1>
+      <p>
+        متخصصون في تجهيز وتأجير مستلزمات الأفراح، الافتتاحات، المناسبات الخارجية، والرحلات في تبوك. نوفر خياماً فاخرة، كراسي ملكية، مفروشات وسجاد بتصاميم عصرية وجودة عالية.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn-primary">
+          <i class="fa-solid fa-gem"></i>
+          تصفح التجهيزات
+        </a>
+        <a href="https://wa.me/966534432176" target="_blank" class="btn-outline">
+          <i class="fa-brands fa-whatsapp"></i>
+          تواصل واتساب: 0534432176
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="section-title">
+      <h2>التجهيزات والمستلزمات المتاحة</h2>
+      <p>اختر الأصناف المناسبة لمناسبتك وأضفها لطلب التسعيرة لإرسالها مباشرة عبر واتساب</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterItems('all', this)">الكل</button>
+      <button class="filter-btn" onclick="filterItems('chairs', this)">الكراسي والطاولات</button>
+      <button class="filter-btn" onclick="filterItems('tents', this)">الخيام والجلسات</button>
+      <button class="filter-btn" onclick="filterItems('carpets', this)">المفروشات والسجاد</button>
+      <button class="filter-btn" onclick="filterItems('events', this)">الافتتاحات والرحلات</button>
+    </div>
+
+    <div class="grid" id="items-grid">
+      <!-- Items injected by JS -->
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>الموقع والتواصل</h2>
+      <p>نسعد بخدمتكم وتجهيز مناسباتكم في جميع أحياء تبوك</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <h4>العنوان</h4>
+        <p>بالقرب من طريق الأمير ممدوح بن عبدالعزيز (حي المروج / الريان) - تبوك</p>
+      </div>
+      <div class="info-card">
+        <i class="fa-solid fa-phone-volume"></i>
+        <h4>رقم التواصل والواتساب</h4>
+        <p><a href="tel:0534432176">0534432176</a></p>
+      </div>
+      <div class="info-card">
+        <i class="fa-brands fa-tiktok"></i>
+        <h4>تيك توك</h4>
+        <p>لمسة الصحراء للاحتفالات لعرض أحدث الأعمال والتجهيزات</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 لمسة الصحراء للاحتفالات - تبوك | جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-modal" id="cart-modal" onclick="if(event.target === this) toggleCart()">
+    <div class="cart-drawer">
+      <div>
+        <div class="cart-header">
+          <h3>قائمة طلب التسعيرة</h3>
+          <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+          <p style="color: var(--text-muted); text-align: center; margin-top: 20px;">القائمة فارغة حالياً</p>
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <input type="text" id="event-type" placeholder="نوع المناسبة (زواج، افتتاح، جلسة خارجية...)">
+        <input type="text" id="event-date" placeholder="تاريخ المناسبة أو الحي في تبوك">
+        <button class="btn-primary" style="justify-content: center; border: none; cursor: pointer;" onclick="sendWhatsApp()">
+          <i class="fa-brands fa-whatsapp"></i>
+          إرسال الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        category: 'chairs',
+        tag: 'الأكثر طلباً',
+        title: 'كراسي ملكية ذهبية',
+        desc: 'كراسي فاخرة بإطار ذهبي وتنجيد أبيض مريح، مثالية للأفراح والافتتاحات الرسمية.',
+        img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 2,
+        category: 'tents',
+        tag: 'خيام أوروبية',
+        title: 'خيام ومظلات مناسبات',
+        desc: 'خيام فاخرة مجهزة بالإضاءة والتكييف لمختلف المساحات والحفلات الخارجية.',
+        img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 3,
+        category: 'carpets',
+        tag: 'مفروشات فاخرة',
+        title: 'سجاد أحمر ومفروشات أرضية',
+        desc: 'سجاد ملكي بنقوش شرقية فاخرة مع مراكي ومفروشات للجلسات العربية.',
+        img: 'https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 4,
+        category: 'chairs',
+        tag: 'طاولات ضيافة',
+        title: 'طاولات دائرية ومستطيلة',
+        desc: 'طاولات استقبال وبوفيه مع مفارش بيضاء وذهبية أنيقة.',
+        img: 'https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 5,
+        category: 'events',
+        tag: 'تجهيز رسمي',
+        title: 'منصة خطابات وتجهيز افتتاحات',
+        desc: 'منصات تقديم رسمية وحواجز استقبال ذهبية للشركات والفعاليات.',
+        img: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 6,
+        category: 'events',
+        tag: 'رحلات وكشتات',
+        title: 'تجهيز جلسات خارجية ورحلات',
+        desc: 'مستلزمات متكاملة للجلسات الصحراوية، الإنارة، والمفروشات المريحة.',
+        img: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    let cart = [];
+
+    function renderItems(filter = 'all') {
+      const grid = document.getElementById('items-grid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card-3d tilt-element';
+        card.innerHTML = `
+          <div class="card-img">
+            <img src="${item.img}" alt="${item.title}">
+            <span class="card-badge">${item.tag}</span>
+          </div>
+          <div class="card-body">
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <div class="card-footer">
+              <button class="add-btn" onclick="addToCart(${item.id})">
+                <i class="fa-solid fa-plus"></i>
+                إضافة لطلب التسعيرة
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      init3DTilt();
+    }
+
+    function filterItems(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderItems(category);
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!cart.find(c => c.id === id)) {
+        cart.push(item);
+        updateCart();
+      }
+      toggleCart(true);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 20px;">القائمة فارغة حالياً</p>';
+        return;
+      }
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <span>${item.title}</span>
+          <button onclick="removeFromCart(${item.id})"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(forceOpen = false) {
+      const modal = document.getElementById('cart-modal');
+      if (forceOpen) modal.classList.add('open');
+      else modal.classList.toggle('open');
+    }
+
+    function sendWhatsApp() {
+      const type = document.getElementById('event-type').value || 'غير محدد';
+      const date = document.getElementById('event-date').value || 'غير محدد';
+      const itemsText = cart.length ? cart.map(i => `- ${i.title}`).join('\n') : 'استفسار عام عن التجهيزات';
+
+      const msg = `مرحباً لمسة الصحراء للاحتفالات، أرغب في طلب تسعيرة:\n\n*الأصناف المطلوبة:*\n${itemsText}\n\n*نوع المناسبة:* ${type}\n*التاريخ / الموقع:* ${date}`;
+      const url = `https://wa.me/966534432176?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function init3DTilt() {
+      document.querySelectorAll('.tilt-element').forEach(el => {
+        el.addEventListener('mousemove', e => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+          el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+        });
+      });
+    }
+
+    renderItems();
+  </script>
+</body>
+</html>
